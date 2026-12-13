@@ -208,6 +208,61 @@
     download("binge-finales.ics", ics(upcoming.length ? upcoming : shows.map(enrich)));
   });
 
+  // Ambient motion: TV flicker (CSS) and popcorn on the baggage carousel (JS)
+  const MKEY = "binge-departures-motion";
+  const motionBtn = document.getElementById("motion-toggle");
+  let motionOn = !reduce;
+  try { const v = localStorage.getItem(MKEY); if (v) motionOn = v === "on"; } catch {}
+  const applyMotion = () => {
+    document.documentElement.classList.toggle("motion-off", !motionOn);
+    motionBtn.setAttribute("aria-pressed", String(!motionOn));
+    motionBtn.textContent = motionOn ? "Pause motion" : "Play motion";
+  };
+  motionBtn.addEventListener("click", () => {
+    motionOn = !motionOn; applyMotion();
+    try { localStorage.setItem(MKEY, motionOn ? "on" : "off"); } catch {}
+    if (motionOn) requestAnimationFrame(loop);
+  });
+  applyMotion();
+
+  const PTS = [[92,229],[145,244],[210,247],[270,241],[325,231],[380,215],[430,194],[470,170],[495,145],[507,120],[505,97],[490,78],[465,62],[440,50],[410,44],[380,47],[345,54],[300,61],[242,72],[205,81],[150,102],[100,134],[65,175],[65,205]];
+  // Catmull-Rom sample into an even-speed track
+  const track = [];
+  for (let i = 0; i < PTS.length; i++) {
+    const p0 = PTS[(i - 1 + PTS.length) % PTS.length], p1 = PTS[i], p2 = PTS[(i + 1) % PTS.length], p3 = PTS[(i + 2) % PTS.length];
+    for (let t = 0; t < 1; t += 0.05) {
+      const t2 = t * t, t3 = t2 * t;
+      const f = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+      track.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  }
+  const dist = [0];
+  for (let i = 1; i <= track.length; i++) { const a = track[i - 1], b = track[i % track.length]; dist.push(dist[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+  const total = dist[dist.length - 1];
+  const pc = document.getElementById("popcorn"), back = document.getElementById("pc-back"), front = document.getElementById("pc-front");
+  const LOOP_MS = 20000;
+  let phase = 4 / PTS.length, last = 0;
+  function place(u) {
+    const target = u * total; let i = 1;
+    while (dist[i] < target) i++;
+    const k = (target - dist[i - 1]) / (dist[i] - dist[i - 1]);
+    const a = track[i - 1], b = track[i % track.length];
+    const x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k;
+    const sc = 0.88 + 0.36 * Math.min(1, Math.max(0, (y - 44) / 203));
+    pc.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sc.toFixed(3)})`);
+    const behind = y < 190 - (x - 65) * 0.181;
+    const want = behind ? back : front;
+    if (pc.parentNode !== want) want.appendChild(pc);
+  }
+  function loop(ts) {
+    if (!motionOn) { last = 0; return; }
+    if (last) phase = (phase + (ts - last) / LOOP_MS) % 1;
+    last = ts; place(phase);
+    requestAnimationFrame(loop);
+  }
+  place(phase);
+  if (motionOn) requestAnimationFrame(loop);
+
   fetch("shows.json", { cache: "no-cache" })
     .then((r) => r.json())
     .then((data) => {

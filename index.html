@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <a class="skip" href="#board">Skip to the board</a>
@@ -38,8 +38,13 @@
           <p class="next__show" id="next-show">&nbsp;</p>
           <p class="next__when" id="next-when">&nbsp;</p>
         </div>
+        <button class="motion" id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
       </div>
-      <img class="hero" src="images/hero.webp" width="1000" height="840" alt="" fetchpriority="high">
+      <div class="hero-wrap">
+        <img class="hero" src="images/hero.webp" width="1000" height="840" alt="" fetchpriority="high">
+        <div class="hero-glow" aria-hidden="true"><span class="hero-scan"></span></div>
+        <div class="hero-spill" aria-hidden="true"></div>
+      </div>
     </div>
   </header>
 
@@ -66,7 +71,22 @@
       <h2 class="section-title" id="h-done"><span class="dot dot--done" aria-hidden="true"></span>Arrived <span class="count" id="done-count"></span></h2>
       <button class="toggle" id="toggle-done" type="button" aria-expanded="false" aria-controls="list-done">Show finished</button>
       <ol class="rows" id="list-done" hidden></ol>
-      <div class="empty empty--art" id="empty-done" hidden><img src="images/empty-arrived.webp" width="560" height="348" alt="" loading="lazy"><p>Nothing at baggage claim yet. Mark a show Done and it lands&nbsp;here.</p></div>
+      <div class="empty empty--art" id="empty-done" hidden><svg class="carousel" viewBox="0 0 560 348" aria-hidden="true">
+          <image href="images/carousel-belt.webp" width="560" height="348"/>
+          <g id="pc-back"></g>
+          <image href="images/carousel-posts.webp" width="560" height="348"/>
+          <g id="pc-front"><g id="popcorn">
+            <ellipse cx="0" cy="1" rx="19" ry="5" fill="#000" opacity=".35"/>
+            <g stroke="#111" stroke-width="2.5" stroke-linejoin="round">
+              <circle cx="-14" cy="-49" r="8" fill="#f2efe6"/><circle cx="14" cy="-49" r="8" fill="#ffe08a"/>
+              <circle cx="-4" cy="-56" r="9" fill="#ffe08a"/><circle cx="7" cy="-59" r="8" fill="#f2efe6"/>
+              <circle cx="0" cy="-48" r="8" fill="#f2efe6"/>
+              <path d="M-21 -44 L21 -44 L16 0 L-16 0 Z" fill="#f2efe6"/>
+            </g>
+            <path d="M-12.6 -43 L-5.4 -43 L-5.4 -1 L-10.2 -1 Z M1.8 -43 L9 -43 L7.6 -1 L2.8 -1 Z M13 -43 L19.7 -43 L15.4 -1 L12 -1 Z" fill="#ffc83d"/>
+            <path d="M-21 -44 L21 -44 L16 0 L-16 0 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+          </g></g>
+        </svg><p>Nothing at baggage claim yet. Mark a show Done and it lands&nbsp;here.</p></div>
     </section>
 
     <div class="actions">
@@ -102,6 +122,6 @@
     </li>
   </template>
 
-  <script src="app.js?v=6" defer></script>
+  <script src="app.js?v=7" defer></script>
 </body>
 </html>
