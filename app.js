@@ -104,6 +104,14 @@
     const meta = row.querySelector(".show__meta");
     meta.append(`Season ${s.season} · ${s.network}`);
     if (s.note) { const b = document.createElement("strong"); b.textContent = ` · ${s.note}`; meta.append(b); }
+    if (s.rt) {
+      const a = document.createElement("a");
+      a.className = "score";
+      a.href = s.rt.url; a.target = "_blank"; a.rel = "noopener";
+      a.setAttribute("aria-label", `Rotten Tomatoes: critics ${s.rt.critics} percent, audience ${s.rt.audience} percent (opens in a new tab)`);
+      a.innerHTML = `<span class="score__k">Critics</span> <b>${s.rt.critics}%</b><span class="score__k">Audience</span> <b>${s.rt.audience}%</b>`;
+      row.querySelector(".show").appendChild(a);
+    }
 
     const t = row.querySelector(".finale time");
     t.dateTime = s.finale;
@@ -205,6 +213,7 @@
     .then((data) => {
       shows = data.shows;
       document.getElementById("updated").textContent = fmt(data.updated, { month: "long", day: "numeric", year: "numeric" });
+      if (data.scoresUpdated) document.getElementById("scores-updated").textContent = fmt(data.scoresUpdated, { month: "short", day: "numeric" });
       render();
       // Roll the board over at midnight if the tab stays open
       setInterval(() => { if (todayISO() !== today) render(); }, 60000);

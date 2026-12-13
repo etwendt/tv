@@ -47,7 +47,12 @@
           "date": "2026-10-30",
           "eps": 1
         }
-      ]
+      ],
+      "rt": {
+        "critics": 82,
+        "audience": 82,
+        "url": "https://www.rottentomatoes.com/tv/dark_matter_2024/s02"
+      }
     },
     {
       "slug": "phony",
@@ -83,7 +88,12 @@
           "date": "2026-12-01",
           "eps": 1
         }
-      ]
+      ],
+      "rt": {
+        "critics": 95,
+        "audience": 79,
+        "url": "https://www.rottentomatoes.com/tv/phony/s01"
+      }
     },
     {
       "slug": "stick",
@@ -127,7 +137,12 @@
           "date": "2026-12-30",
           "eps": 1
         }
-      ]
+      ],
+      "rt": {
+        "critics": 100,
+        "audience": 89,
+        "url": "https://www.rottentomatoes.com/tv/stick/s02"
+      }
     },
     {
       "slug": "dexter-resurrection",
@@ -175,7 +190,12 @@
           "date": "2027-01-01",
           "eps": 1
         }
-      ]
+      ],
+      "rt": {
+        "critics": 85,
+        "audience": 95,
+        "url": "https://www.rottentomatoes.com/tv/dexter_resurrection/s02"
+      }
     },
     {
       "slug": "yellowjackets",
@@ -224,7 +244,12 @@
           "date": "2027-01-22",
           "eps": 1
         }
-      ]
+      ],
+      "rt": {
+        "critics": 86,
+        "audience": 68,
+        "url": "https://www.rottentomatoes.com/tv/yellowjackets/s04"
+      }
     },
     {
       "slug": "only-murders",
@@ -264,7 +289,12 @@
           "date": "2027-01-26",
           "eps": 1
         }
-      ]
+      ],
+      "rt": {
+        "critics": 82,
+        "audience": 89,
+        "url": "https://www.rottentomatoes.com/tv/only_murders_in_the_building/s06"
+      }
     },
     {
       "slug": "bad-monkey",
@@ -312,7 +342,13 @@
           "date": "2027-02-03",
           "eps": 1
         }
-      ]
+      ],
+      "rt": {
+        "critics": 100,
+        "audience": 83,
+        "url": "https://www.rottentomatoes.com/tv/bad_monkey/s02"
+      }
     }
-  ]
+  ],
+  "scoresUpdated": "2026-12-12"
 }
