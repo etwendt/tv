@@ -17,8 +17,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background:
-    url("images/texture.png") center / 600px repeat,
-    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.012) 3px 4px),
+    url("images/texture.webp") center top / 640px repeat,
     var(--ink);
   color: var(--paper);
   font-family: var(--mono);
@@ -40,26 +39,28 @@ body {
 /* Header */
 .top { border-bottom: 1px solid var(--line); }
 .top__inner {
-  max-width: 1120px; margin: 0 auto; padding: 48px 24px 36px;
-  display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end;
+  max-width: 1120px; margin: 0 auto; padding: 48px 24px 40px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 24px 40px; align-items: center;
 }
-.brand { position: relative; }
-.brand__art {
-  display: block; width: min(220px, 50vw); height: auto; margin-bottom: 18px;
+.brand { position: relative; z-index: 1; }
+.hero {
+  display: block; width: 100%; height: auto;
+  animation: settle .9s cubic-bezier(.2,.7,.2,1) both .1s;
 }
+@keyframes settle { from { opacity: 0; transform: translateY(14px) scale(.98); } }
 .eyebrow {
   margin: 0 0 6px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
 }
 .title {
   margin: 0; font-family: var(--board); font-weight: 700; text-transform: uppercase;
-  font-size: clamp(48px, 9vw, 104px); line-height: .88; letter-spacing: .01em;
+  font-size: clamp(48px, 7vw, 96px); line-height: .88; letter-spacing: .01em;
 }
 .title span { color: var(--amber); display: block; }
 .lede { margin: 14px 0 0; color: var(--muted); max-width: 32ch; }
 
 .next {
   background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
-  padding: 18px 22px; min-width: 260px;
+  padding: 18px 22px; margin-top: 28px; max-width: 340px;
 }
 .next__show {
   margin: 0; font-family: var(--board); font-weight: 600; font-size: 30px; line-height: 1.05;
@@ -69,7 +70,15 @@ body {
 
 /* Board */
 .board { max-width: 1120px; margin: 0 auto; padding: 36px 24px 24px; outline: none; }
-section + section { margin-top: 44px; }
+section + section { margin-top: 56px; }
+.sec { position: relative; }
+.stamp {
+  position: absolute; z-index: 1; pointer-events: none;
+  left: 230px; top: -34px; width: 132px; height: auto; transform: rotate(-7deg);
+}
+.stamp--right { left: auto; right: 6px; top: -46px; transform: rotate(5deg); }
+.stamp--small { left: 168px; top: -40px; width: 92px; transform: rotate(-4deg); }
+.empty__stamp { display: block; width: 120px; height: auto; margin: 4px 0 10px; transform: rotate(-4deg); }
 .section-title {
   display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
   font-family: var(--board); font-weight: 600; font-size: 22px;
@@ -116,6 +125,8 @@ section + section { margin-top: 44px; }
 .show__title {
   margin: 0; font-family: var(--board); font-weight: 600; font-size: 26px; line-height: 1.05; text-transform: uppercase;
 }
+.show { min-width: 0; }
+.show__title { overflow-wrap: break-word; }
 .show__meta { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
 .show__meta strong { color: var(--amber); font-weight: 500; white-space: nowrap; }
 
@@ -175,7 +186,7 @@ section + section { margin-top: 44px; }
 @media (max-width: 960px) {
   .legend { display: none; }
   .row {
-    grid-template-columns: 72px 1fr 44px;
+    grid-template-columns: 72px minmax(0, 1fr) 44px;
     grid-template-areas:
       "flaps show cal"
       "finale finale finale"
@@ -193,9 +204,15 @@ section + section { margin-top: 44px; }
   .status span { padding: 11px 6px; }
 }
 
+@media (max-width: 840px) {
+  .top__inner { grid-template-columns: 1fr; padding-top: 28px; }
+  .hero { order: -1; max-width: 420px; justify-self: center; }
+  .next { max-width: none; }
+}
+
 @media (max-width: 640px) {
-  .top__inner { grid-template-columns: 1fr; padding-top: 32px; }
-  .next { min-width: 0; }
+  .stamp { width: 104px; left: auto; right: 0; top: -30px; }
+  .stamp--small { width: 74px; top: -28px; }
   .flap { width: 28px; height: 40px; font-size: 28px; }
   .show__title { font-size: 22px; }
 }
