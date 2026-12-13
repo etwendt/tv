@@ -185,6 +185,16 @@ section + section { margin-top: 56px; }
 .btn:hover { background: #ffd66b; }
 
 .foot { max-width: 1120px; margin: 0 auto; padding: 24px 24px 56px; color: var(--muted); font-size: 13px; }
+.foot__art {
+  display: block; width: 100%; height: auto; margin: 24px 0 20px; border-radius: 6px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+.empty--art { display: flex; align-items: center; gap: 20px; }
+.empty--art[hidden] { display: none; }
+.empty--art img { width: 180px; height: auto; flex: none; }
+.empty--art p { margin: 0; max-width: 34ch; }
+@media (max-width: 640px) { .foot__art { height: 180px; object-fit: cover; object-position: center; } .empty--art { flex-direction: column; text-align: center; } .empty--art img { width: 200px; } }
 
 /* Entrance */
 .row { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 70ms); }
