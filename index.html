@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binge Departures</title>
+  <meta name="description" content="Nothing boards until the whole season lands.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e0f12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffc83d'/%3E%3Crect x='6' y='9' width='20' height='14' rx='2' fill='%230e0f12'/%3E%3Cpath d='M6 16h20' stroke='%23ffc83d' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#board">Skip to the board</a>
+
+  <header class="top">
+    <div class="top__inner">
+      <div class="brand">
+        <img class="brand__art" src="images/hero.png" alt="" onerror="this.remove()">
+        <p class="eyebrow">Terminal EW &middot; Gate Couch</p>
+        <h1 class="title">Binge <span>Departures</span></h1>
+        <p class="lede">Nothing boards until the whole season&nbsp;lands.</p>
+      </div>
+      <div class="next" aria-live="polite">
+        <p class="eyebrow">Next to board</p>
+        <p class="next__show" id="next-show">&nbsp;</p>
+        <p class="next__when" id="next-when">&nbsp;</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="board" class="board" tabindex="-1">
+    <section aria-labelledby="h-now">
+      <h2 class="section-title" id="h-now"><span class="dot dot--go" aria-hidden="true"></span>Now boarding</h2>
+      <ol class="rows" id="list-now"></ol>
+      <p class="empty" id="empty-now" hidden>Nothing fully out yet. Hold tight.</p>
+    </section>
+
+    <section aria-labelledby="h-sched">
+      <h2 class="section-title" id="h-sched"><span class="dot" aria-hidden="true"></span>Scheduled</h2>
+      <div class="legend" aria-hidden="true">
+        <span>Days</span><span>Show</span><span>Finale</span><span>Episodes out</span><span>Status</span><span></span>
+      </div>
+      <ol class="rows" id="list-sched"></ol>
+      <p class="empty" id="empty-sched" hidden>The board is clear.</p>
+    </section>
+
+    <section aria-labelledby="h-done" class="done-wrap">
+      <h2 class="section-title" id="h-done"><span class="dot dot--done" aria-hidden="true"></span>Arrived <span class="count" id="done-count"></span></h2>
+      <button class="toggle" id="toggle-done" type="button" aria-expanded="false" aria-controls="list-done">Show finished</button>
+      <ol class="rows" id="list-done" hidden></ol>
+      <p class="empty" id="empty-done" hidden>Mark a show Done and it lands here.</p>
+    </section>
+
+    <div class="actions">
+      <button class="btn" id="cal-all" type="button">Add every finale to my calendar</button>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Board last checked <span id="updated"></span>. Times Central.</p>
+  </footer>
+
+  <template id="row-tpl">
+    <li class="row">
+      <div class="flaps" aria-hidden="true"></div>
+      <div class="show">
+        <h3 class="show__title"></h3>
+        <p class="show__meta"></p>
+      </div>
+      <p class="finale"><span class="label">Finale</span> <time></time></p>
+      <div class="eps">
+        <span class="label">Episodes out</span>
+        <div class="pips" aria-hidden="true"></div>
+        <span class="eps__count"></span>
+      </div>
+      <fieldset class="status">
+        <legend class="sr-only"></legend>
+        <label><input type="radio" value="queued"><span>Queued</span></label>
+        <label><input type="radio" value="watching"><span>Watching</span></label>
+        <label><input type="radio" value="done"><span>Done</span></label>
+      </fieldset>
+      <button class="cal" type="button"></button>
+    </li>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+{
+  "updated": "2026-12-12",
+  "shows": [
+    {
+      "slug": "dark-matter",
+      "title": "Dark Matter",
+      "season": 2,
+      "network": "Apple TV",
+      "drops": [
+        { "date": "2026-08-28", "eps": 1 }, { "date": "2026-09-04", "eps": 1 },
+        { "date": "2026-09-11", "eps": 1 }, { "date": "2026-09-18", "eps": 1 },
+        { "date": "2026-09-25", "eps": 1 }, { "date": "2026-10-02", "eps": 1 },
+        { "date": "2026-10-09", "eps": 1 }, { "date": "2026-10-16", "eps": 1 },
+        { "date": "2026-10-23", "eps": 1 }, { "date": "2026-10-30", "eps": 1 }
+      ]
+    },
+    {
+      "slug": "stick",
+      "title": "Stick",
+      "season": 2,
+      "network": "Apple TV",
+      "drops": [
+        { "date": "2026-11-04", "eps": 2 }, { "date": "2026-11-11", "eps": 1 },
+        { "date": "2026-11-18", "eps": 1 }, { "date": "2026-11-25", "eps": 1 },
+        { "date": "2026-12-02", "eps": 1 }, { "date": "2026-12-09", "eps": 1 },
+        { "date": "2026-12-16", "eps": 1 }, { "date": "2026-12-23", "eps": 1 },
+        { "date": "2026-12-30", "eps": 1 }
+      ]
+    },
+    {
+      "slug": "dexter-resurrection",
+      "title": "Dexter: Resurrection",
+      "season": 2,
+      "network": "Paramount+",
+      "drops": [
+        { "date": "2026-10-30", "eps": 1 }, { "date": "2026-11-06", "eps": 1 },
+        { "date": "2026-11-13", "eps": 1 }, { "date": "2026-11-20", "eps": 1 },
+        { "date": "2026-11-27", "eps": 1 }, { "date": "2026-12-04", "eps": 1 },
+        { "date": "2026-12-11", "eps": 1 }, { "date": "2026-12-18", "eps": 1 },
+        { "date": "2026-12-25", "eps": 1 }, { "date": "2027-01-01", "eps": 1 }
+      ]
+    },
+    {
+      "slug": "yellowjackets",
+      "title": "Yellowjackets",
+      "season": 4,
+      "network": "Paramount+",
+      "note": "Final season",
+      "drops": [
+        { "date": "2026-11-20", "eps": 1 }, { "date": "2026-11-27", "eps": 1 },
+        { "date": "2026-12-04", "eps": 1 }, { "date": "2026-12-11", "eps": 1 },
+        { "date": "2026-12-18", "eps": 1 }, { "date": "2026-12-25", "eps": 1 },
+        { "date": "2027-01-01", "eps": 1 }, { "date": "2027-01-08", "eps": 1 },
+        { "date": "2027-01-15", "eps": 1 }, { "date": "2027-01-22", "eps": 1 }
+      ]
+    },
+    {
+      "slug": "only-murders",
+      "title": "Only Murders in London",
+      "season": 6,
+      "network": "Hulu",
+      "drops": [
+        { "date": "2026-12-08", "eps": 2 }, { "date": "2026-12-15", "eps": 2 },
+        { "date": "2026-12-22", "eps": 1 }, { "date": "2026-12-29", "eps": 1 },
+        { "date": "2027-01-05", "eps": 1 }, { "date": "2027-01-12", "eps": 1 },
+        { "date": "2027-01-19", "eps": 1 }, { "date": "2027-01-26", "eps": 1 }
+      ]
+    },
+    {
+      "slug": "bad-monkey",
+      "title": "Bad Monkey",
+      "season": 2,
+      "network": "Apple TV",
+      "drops": [
+        { "date": "2026-12-02", "eps": 1 }, { "date": "2026-12-09", "eps": 1 },
+        { "date": "2026-12-16", "eps": 1 }, { "date": "2026-12-23", "eps": 1 },
+        { "date": "2026-12-30", "eps": 1 }, { "date": "2027-01-06", "eps": 1 },
+        { "date": "2027-01-13", "eps": 1 }, { "date": "2027-01-20", "eps": 1 },
+        { "date": "2027-01-27", "eps": 1 }, { "date": "2027-02-03", "eps": 1 }
+      ]
+    }
+  ]
+}
